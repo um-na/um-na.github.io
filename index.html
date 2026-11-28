@@ -72,44 +72,59 @@
             font-size: 1.05em; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s;
         }
         .gen-btn:hover { background: var(--primary-hover); }
-
-        /* State tombol saat data wilayah belum dimuat */
         .gen-btn.loading { background: var(--danger); pointer-events: none; opacity: 0.9; }
 
-        /* CARD LIST */
-        .card-list { display: flex; flex-direction: column; gap: 14px; }
+        /* CARD LIST - DIUBAH MENJADI 2 GRID KARTU KECIL */
+        .card-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
         .link-card {
-            display: flex; background: var(--card-bg); border-radius: 12px; overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.02); min-height: 74px; transition: background 0.3s, border-color 0.3s;
+            display: flex; background: var(--card-bg); border-radius: 10px; overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02); min-height: 65px; transition: background 0.3s, border-color 0.3s;
         }
 
-        /* Copy Button */
+        /* Copy Button - Dikecilkan */
         .copy-zone {
-            width: 60px; display: flex; justify-content: center; align-items: center; cursor: pointer; 
-            font-size: 20px; flex-shrink: 0; align-self: stretch; border: none; outline: none; transition: background 0.2s, color 0.2s;
+            width: 45px; display: flex; justify-content: center; align-items: center; cursor: pointer; 
+            font-size: 16px; flex-shrink: 0; align-self: stretch; border: none; outline: none; transition: background 0.2s, color 0.2s;
         }
         
-        /* Konten Kanan */
-        .content-zone { flex: 1; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; overflow: hidden; cursor: pointer;}
-        .text-info { display: flex; flex-direction: column; justify-content: center; overflow: hidden; height: 100%; }
-        .card-title { font-weight: 700; font-size: 0.95em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; letter-spacing: 0.5px;}
-        .card-subtitle { font-size: 0.75em; color: var(--text-gray); margin-top: 6px; display: flex; gap: 8px; align-items: center; }
+        /* Konten Kanan - Padding & Font Disesuaikan */
+        .content-zone { flex: 1; padding: 10px 8px; display: flex; justify-content: space-between; align-items: center; overflow: hidden; cursor: pointer;}
+        .text-info { display: flex; flex-direction: column; justify-content: center; overflow: hidden; height: 100%; width: 100%; }
+        .card-title { font-weight: 700; font-size: 0.8em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; letter-spacing: 0.5px;}
+        .card-subtitle { font-size: 0.65em; color: var(--text-gray); margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
         
-        .badge { padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 0.85em; }
+        .badge { padding: 2px 5px; border-radius: 4px; font-weight: 700; font-size: 0.8em; }
         .badge-price { background: rgba(37, 99, 235, 0.15); color: var(--primary); }
         .badge-status { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
         .badge-order { background: rgba(16, 185, 129, 0.15); color: var(--success); }
 
-        /* Admin Buttons */
-        .admin-actions { display: none; gap: 8px; margin-left: 10px; align-items: center; }
-        .btn-act { 
-            width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); 
-            cursor: pointer; display: flex; justify-content: center; align-items: center; font-size: 13px; 
-            background: var(--card-bg); color: var(--text-gray); transition: border-color 0.2s;
+        /* Admin Buttons - Dirapikan untuk Grid */
+        .admin-actions { 
+            display: none; 
+            flex-direction: column; 
+            gap: 2px; 
+            padding: 0 6px 0 4px; 
+            justify-content: center; 
+            align-items: center;
+            border-left: 1px dashed var(--border); /* Pemisah visual yang rapi */
         }
-        .btn-act:hover { border-color: var(--primary); color: var(--primary); }
-        .btn-pin.active { background: rgba(245, 158, 11, 0.15); color: var(--warning); border-color: var(--warning); }
-        .btn-del:hover { border-color: var(--danger); color: var(--danger); background: rgba(239, 68, 68, 0.1); }
+        .btn-act { 
+            width: 24px; 
+            height: 24px; 
+            border-radius: 6px; 
+            border: none; /* Menghilangkan kotak agar tidak sumpek */
+            cursor: pointer; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            font-size: 12px; 
+            background: transparent; /* Menyatu dengan background kartu */
+            color: var(--text-gray); 
+            transition: all 0.2s;
+        }
+        .btn-act:hover { background: var(--input-bg); color: var(--primary); }
+        .btn-pin.active { color: var(--warning); background: rgba(245, 158, 11, 0.15); }
+        .btn-del:hover { color: var(--danger); background: rgba(239, 68, 68, 0.15); }
 
         /* FLOATING BUTTON */
         .fab {
@@ -157,16 +172,18 @@
         const CONFIG = {
             FILTER_HANYA_JAWA: true,
 
-            // Pastikan apiKey, authDomain, projectId, dll. juga sesuai dengan project index-umna
             FIREBASE: {
-                  apiKey: "AIzaSyAuJjd5dsuFIM8_oclq5V5BaiYmin2ZA4o",
-                  authDomain: "index-umna.firebaseapp.com",
-                  databaseURL: "https://index-umna-default-rtdb.asia-southeast1.firebasedatabase.app",
-                  projectId: "index-umna",
-                  storageBucket: "index-umna.firebasestorage.app",
-                  messagingSenderId: "626566395991",
-                  appId: "1:626566395991:web:93ec253212dab593a0cb12"
+                apiKey: "AIzaSyDlMte0dQ77mmcT1I0JK8NlQnUttZKFAtc",
+                authDomain: "index-umna.firebaseapp.com",
+                databaseURL: "https://index-umna-default-rtdb.asia-southeast1.firebasedatabase.app",
+                projectId: "index-umna",
+                storageBucket: "index-umna.firebasestorage.app",
             },
+            // ===============================================
+            // PENGATURAN FOLDER FIREBASE (AKHIRI DENGAN "/")
+            // Kosongkan "" jika tidak ingin pakai sub-folder
+            // ===============================================
+            ROOT_FOLDER: "", 
             
             JSON_URL: "./kota.json", 
             HP_PREFIX: ['0811','0812','0813','0821','0822','0852','0815','0816','0857','0858','0817','0818','0819','0859','0877','0878','0895','0896','0897','0898'],
@@ -215,7 +232,6 @@
         <div class="generator-card">
             <div class="generator-bar">
                 <input type="text" id="output-data" class="gen-input" placeholder="Data acak akan muncul di sini..." readonly>
-                <!-- Default State: Merah & Loading -->
                 <button id="btn-generate" class="gen-btn loading" onclick="generateData()">
                     <i class="fa-solid fa-spinner fa-spin"></i> Memuat Data...
                 </button>
@@ -323,15 +339,15 @@
             renderCards(); 
         });
 
-        // Path folder sesuai gambar: /linkshopee
-        db.ref('linkshopee').on('value', snap => { 
+        // Menerapkan ROOT_FOLDER untuk Data Utama
+        db.ref(CONFIG.ROOT_FOLDER + 'linkshopee').on('value', snap => { 
             dbShopee = snap.val() || {}; 
             renderCards(); 
         });
 
-        // Path folder sesuai gambar: /used_names
+        // Menerapkan ROOT_FOLDER untuk Riwayat Nama
         const TWELVE_HOURS = 12 * 60 * 60 * 1000;
-        db.ref('used_names').on('value', snap => {
+        db.ref(CONFIG.ROOT_FOLDER + 'used_names').on('value', snap => {
             dbNames = [];
             const now = Date.now();
             let updates = {};
@@ -347,7 +363,7 @@
                         dbNames.push(data.name);
                     }
                 });
-                if(needsCleanup) db.ref('used_names').update(updates);
+                if(needsCleanup) db.ref(CONFIG.ROOT_FOLDER + 'used_names').update(updates);
             }
         });
 
@@ -447,7 +463,8 @@
                 } while(dbNames.includes(namaRaw) && loop < 50);
             }
             
-            db.ref('used_names').push({ name: namaRaw, timestamp: Date.now() });
+            // Simpan nama acak ke ROOT_FOLDER
+            db.ref(CONFIG.ROOT_FOLDER + 'used_names').push({ name: namaRaw, timestamp: Date.now() });
 
             const prx = CONFIG.HP_PREFIX[Math.floor(Math.random() * CONFIG.HP_PREFIX.length)];
             const hp = prx + Math.floor(Math.random() * 100000000).toString().padStart(8, '0');
@@ -551,17 +568,17 @@
                         </button>
                         <div class="content-zone" onclick="openRandom()">
                             <div class="text-info">
-                                <div class="card-title"><i class="fa-solid fa-bolt" style="color:${accent}; margin-right:5px;"></i> ${titleRandom}</div>
-                                <div class="card-subtitle">Sistem Daftar Link Acak</div>
+                                <div class="card-title"><i class="fa-solid fa-bolt" style="color:${accent}; margin-right:3px;"></i> ${titleRandom}</div>
+                                <div class="card-subtitle">Sistem Daftar Acak</div>
                             </div>
                         </div>
-                        <div class="admin-actions" style="display:${isAdmin ? 'flex' : 'none'}; padding-right:12px;">
+                        <div class="admin-actions" style="display:${isAdmin ? 'flex' : 'none'};">
                             <button class="btn-act btn-edit" onclick="openModal('modal-random-form')"><i class="fa-solid fa-pen"></i></button>
                         </div>`;
                 } else {
                     el.innerHTML = `
-                        <div class="content-zone" style="justify-content:center; color:${accent}; font-weight:700;" onclick="openModal('modal-random-form')">
-                            + SETUP KARTU LINK ACAK
+                        <div class="content-zone" style="justify-content:center; color:${accent}; font-weight:700; font-size:0.85em; text-align:center;" onclick="openModal('modal-random-form')">
+                            + SETUP ACAK
                         </div>`;
                 }
                 container.appendChild(el);
@@ -591,7 +608,7 @@
                             <div class="card-subtitle">${badges}</div>
                         </div>
                     </div>
-                    <div class="admin-actions" style="display:${isAdmin ? 'flex' : 'none'}; padding-right:12px;">
+                    <div class="admin-actions" style="display:${isAdmin ? 'flex' : 'none'};">
                         <button class="btn-act btn-pin ${d.pinnedAt ? 'active' : ''}" onclick="togglePin('${d.key}', ${!!d.pinnedAt})"><i class="fa-solid fa-thumbtack"></i></button>
                         <button class="btn-act btn-edit" onclick="editCard('${d.key}')"><i class="fa-solid fa-pen"></i></button>
                         <button class="btn-act btn-del" onclick="deleteCard('${d.key}')"><i class="fa-solid fa-trash"></i></button>
@@ -665,8 +682,10 @@
                 updatedAt: Date.now()
             };
             if(!data.title || !data.url) return customAlert("Gagal", "Judul dan URL wajib diisi!", "danger");
-            if(key) db.ref('linkshopee/'+key).update(data);
-            else { data.createdAt = Date.now(); db.ref('linkshopee').push(data); }
+            
+            // Simpan ke ROOT_FOLDER
+            if(key) db.ref(CONFIG.ROOT_FOLDER + 'linkshopee/'+key).update(data);
+            else { data.createdAt = Date.now(); db.ref(CONFIG.ROOT_FOLDER + 'linkshopee').push(data); }
             closeModal('modal-form');
         }
 
@@ -674,8 +693,8 @@
             const rTitle = document.getElementById('random-name').value;
             const rUrl = document.getElementById('random-url').value;
 
-            // Simpan ke Firebase Database
-            db.ref('linkshopee/ID_RANDOM_LOCKED').set({
+            // Simpan ke Firebase Database (ROOT_FOLDER)
+            db.ref(CONFIG.ROOT_FOLDER + 'linkshopee/ID_RANDOM_LOCKED').set({
                 title: rTitle,
                 url: rUrl,
                 updatedAt: Date.now()
@@ -707,12 +726,14 @@
         }
 
         function togglePin(key, isPinned) { 
-            db.ref('linkshopee/'+key).update({ pinnedAt: isPinned ? null : Date.now() }); 
+            // Update Pin di ROOT_FOLDER
+            db.ref(CONFIG.ROOT_FOLDER + 'linkshopee/'+key).update({ pinnedAt: isPinned ? null : Date.now() }); 
         }
 
         async function deleteCard(key) { 
             const confirm = await customAlert("Hapus Kartu", "Yakin ingin menghapus link ini secara permanen?", "confirm");
-            if(confirm) db.ref('linkshopee/'+key).remove(); 
+            // Hapus dari ROOT_FOLDER
+            if(confirm) db.ref(CONFIG.ROOT_FOLDER + 'linkshopee/'+key).remove(); 
         }
 
         // ==========================================
