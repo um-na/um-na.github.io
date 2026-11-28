@@ -72,42 +72,61 @@
             font-size: 1.05em; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s;
         }
         .gen-btn:hover { background: var(--primary-hover); }
+        .gen-btn.loading { background: var(--danger); pointer-events: none; opacity: 0.9; }
 
-        /* CARD LIST */
-        .card-list { display: flex; flex-direction: column; gap: 14px; }
+        /* CARD LIST - DIUBAH MENJADI 2 GRID KARTU KECIL */
+        .card-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
         .link-card {
-            display: flex; background: var(--card-bg); border-radius: 12px; overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.02); min-height: 74px; transition: background 0.3s, border-color 0.3s;
+            display: flex; background: var(--card-bg); border-radius: 10px; overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02); min-height: 65px; transition: background 0.3s, border-color 0.3s;
         }
 
-        /* Copy Button (Kiri Penuh) */
+        /* Copy Button - Dikecilkan */
         .copy-zone {
-            width: 60px; display: flex; justify-content: center; align-items: center; cursor: pointer; 
-            font-size: 20px; flex-shrink: 0; align-self: stretch; border: none; outline: none; transition: background 0.2s, color 0.2s;
+            width: 45px; display: flex; justify-content: center; align-items: center; cursor: pointer; 
+            font-size: 16px; flex-shrink: 0; align-self: stretch; border: none; outline: none; transition: background 0.2s, color 0.2s;
         }
         
-        /* Konten Kanan */
-        .content-zone { flex: 1; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; overflow: hidden; cursor: pointer;}
-        .text-info { display: flex; flex-direction: column; justify-content: center; overflow: hidden; height: 100%; }
-        .card-title { font-weight: 700; font-size: 0.95em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; letter-spacing: 0.5px;}
-        .card-subtitle { font-size: 0.75em; color: var(--text-gray); margin-top: 6px; display: flex; gap: 8px; align-items: center; }
+        /* Konten Kanan - Padding & Font Disesuaikan */
+        .content-zone { flex: 1; padding: 10px 8px; display: flex; justify-content: space-between; align-items: center; overflow: hidden; cursor: pointer;}
+        .text-info { display: flex; flex-direction: column; justify-content: center; overflow: hidden; height: 100%; width: 100%; }
+        .card-title { font-weight: 700; font-size: 0.8em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; letter-spacing: 0.5px;}
+        .card-subtitle { font-size: 0.65em; color: var(--text-gray); margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
         
-        .badge { padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 0.85em; }
+        .badge { padding: 2px 5px; border-radius: 4px; font-weight: 700; font-size: 0.8em; }
         .badge-price { background: rgba(37, 99, 235, 0.15); color: var(--primary); }
         .badge-status { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+        .badge-order { background: rgba(16, 185, 129, 0.15); color: var(--success); }
 
-        /* Admin Buttons */
-        .admin-actions { display: none; gap: 8px; margin-left: 10px; align-items: center; }
-        .btn-act { 
-            width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); 
-            cursor: pointer; display: flex; justify-content: center; align-items: center; font-size: 13px; 
-            background: var(--card-bg); color: var(--text-gray); transition: border-color 0.2s;
+        /* Admin Buttons - Dirapikan untuk Grid */
+        .admin-actions { 
+            display: none; 
+            flex-direction: column; 
+            gap: 2px; 
+            padding: 0 6px 0 4px; 
+            justify-content: center; 
+            align-items: center;
+            border-left: 1px dashed var(--border); /* Pemisah visual yang rapi */
         }
-        .btn-act:hover { border-color: var(--primary); color: var(--primary); }
-        .btn-pin.active { background: rgba(245, 158, 11, 0.15); color: var(--warning); border-color: var(--warning); }
-        .btn-del:hover { border-color: var(--danger); color: var(--danger); background: rgba(239, 68, 68, 0.1); }
+        .btn-act { 
+            width: 24px; 
+            height: 24px; 
+            border-radius: 6px; 
+            border: none; /* Menghilangkan kotak agar tidak sumpek */
+            cursor: pointer; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            font-size: 12px; 
+            background: transparent; /* Menyatu dengan background kartu */
+            color: var(--text-gray); 
+            transition: all 0.2s;
+        }
+        .btn-act:hover { background: var(--input-bg); color: var(--primary); }
+        .btn-pin.active { color: var(--warning); background: rgba(245, 158, 11, 0.15); }
+        .btn-del:hover { color: var(--danger); background: rgba(239, 68, 68, 0.15); }
 
-        /* FLOATING BUTTON (Warna Primary agar kontras di Dark Mode) */
+        /* FLOATING BUTTON */
         .fab {
             position: fixed; bottom: 30px; right: 30px; width: 56px; height: 56px; background: var(--primary); color: white;
             border-radius: 50%; border: none; font-size: 20px; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
@@ -151,18 +170,14 @@
 
     <script>
         const CONFIG = {
-            FIREBASE: {
+            FILTER_HANYA_JAWA: true,
+            
+                FIREBASE: {
                 apiKey: "AIzaSyDlMte0dQ77mmcT1I0JK8NlQnUttZKFAtc",
                 authDomain: "index-umna.firebaseapp.com",
                 databaseURL: "https://index-umna-default-rtdb.asia-southeast1.firebasedatabase.app",
                 projectId: "index-umna",
                 storageBucket: "index-umna.firebasestorage.app",
-            },
-            // ===============================================
-            // PENGATURAN FOLDER FIREBASE (AKHIRI DENGAN "/")
-            // Kosongkan "" jika tidak ingin pakai sub-folder
-            // ===============================================
-            ROOT_FOLDER: "", 
             
             JSON_URL: "./kota.json", 
             HP_PREFIX: ['0811','0812','0813','0821','0822','0852','0815','0816','0857','0858','0817','0818','0819','0859','0877','0878','0895','0896','0897','0898'],
@@ -210,9 +225,9 @@
     <div class="container">
         <div class="generator-card">
             <div class="generator-bar">
-                <input type="text" id="output-data" class="gen-input" placeholder="---" readonly>
-                <button id="btn-generate" class="gen-btn" onclick="generateData()">
-                    <i class="fa-solid fa-shuffle"></i> Acak Data
+                <input type="text" id="output-data" class="gen-input" placeholder="Data acak akan muncul di sini..." readonly>
+                <button id="btn-generate" class="gen-btn loading" onclick="generateData()">
+                    <i class="fa-solid fa-spinner fa-spin"></i> Memuat Data...
                 </button>
             </div>
         </div>
@@ -228,7 +243,7 @@
             </div>
             <div class="form-group"><input type="email" id="log-email" class="form-input"></div>
             <div class="form-group"><input type="password" id="log-pass" class="form-input"></div>
-            <label class="check-wrap"><input type="checkbox" id="log-remember" checked> Ingat saya</label>
+            <label class="check-wrap"><input type="checkbox" id="log-remember" checked> Ingat kredensial saya</label>
             <button class="btn-submit" onclick="login()">Log In</button>
         </div>
     </div>
@@ -242,6 +257,7 @@
             <input type="hidden" id="form-key">
             <div class="form-group"><label>Judul Kartu</label><input type="text" id="form-name" class="form-input" style="text-transform: uppercase;"></div>
             <div class="form-group"><label>URL / Link</label><textarea id="form-url" class="form-input" style="resize: vertical; height: 70px;"></textarea></div>
+            <div class="form-group"><label>Urutan (Opsional)</label><input type="number" id="form-order" class="form-input" placeholder="Misal: 1"></div>
             <div style="display: flex; gap: 10px;">
                 <div class="form-group" style="flex: 1;"><label>Harga (Opsional)</label><input type="text" id="form-price" class="form-input" onkeyup="formatRupiah(this)"></div>
                 <div class="form-group" style="flex: 1;"><label>Status (Opsional)</label><input type="text" id="form-status" class="form-input" style="text-transform: uppercase;"></div>
@@ -253,12 +269,12 @@
     <div id="modal-random-form" class="modal">
         <div class="modal-box">
             <div class="modal-header">
-                <div class="modal-title">Link Acak</div>
+                <div class="modal-title">Setup Link Acak</div>
                 <button class="nav-icon" onclick="closeModal('modal-random-form')" style="font-size:18px;"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="form-group"><label>Judul Kartu</label><input type="text" id="random-name" class="form-input" style="text-transform: uppercase;"></div>
-            <div class="form-group"><label>Daftar Link</label><textarea id="random-url" class="form-input" style="resize: vertical; height: 150px; font-size: 0.8em;"></textarea></div>
-            <button class="btn-submit" onclick="saveRandomCard()">Simpan</button>
+            <div class="form-group"><label>Daftar Link (Pisahkan dengan Enter)</label><textarea id="random-url" class="form-input" style="resize: vertical; height: 150px; font-size: 0.8em;"></textarea></div>
+            <button class="btn-submit" onclick="saveRandomCard()">Simpan Sistem Acak</button>
         </div>
     </div>
 
@@ -287,8 +303,6 @@
         function setThemeIcon(theme) {
             const icon = document.getElementById('theme-toggle');
             icon.innerHTML = theme === 'dark' ? '<i class="fa-solid fa-sun" style="color:#f59e0b;"></i>' : '<i class="fa-solid fa-moon"></i>';
-            // Hindari conflict warna bawaan nav-icon
-            icon.style.color = theme === 'dark' ? '#f59e0b' : 'var(--text-gray)'; 
         }
 
         window.addEventListener('DOMContentLoaded', () => { setThemeIcon(savedTheme); });
@@ -301,7 +315,6 @@
         let dbNames = [];
         let isAdmin = false;
         const colors = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4'];
-        const todayWIB = new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Jakarta'});
 
         function toTitleCase(str) {
             if (!str) return "";
@@ -320,15 +333,13 @@
             renderCards(); 
         });
 
-        // Menerapkan ROOT_FOLDER untuk Data Utama
-        db.ref(CONFIG.ROOT_FOLDER + 'linkshopee').on('value', snap => { 
+        db.ref('linkshopee').on('value', snap => { 
             dbShopee = snap.val() || {}; 
             renderCards(); 
         });
 
-        // Menerapkan ROOT_FOLDER untuk Riwayat Nama
         const TWELVE_HOURS = 12 * 60 * 60 * 1000;
-        db.ref(CONFIG.ROOT_FOLDER + 'used_names').on('value', snap => {
+        db.ref('used_names').on('value', snap => {
             dbNames = [];
             const now = Date.now();
             let updates = {};
@@ -344,11 +355,11 @@
                         dbNames.push(data.name);
                     }
                 });
-                if(needsCleanup) db.ref(CONFIG.ROOT_FOLDER + 'used_names').update(updates);
+                if(needsCleanup) db.ref('used_names').update(updates);
             }
         });
 
-        // BONGKAR JSON WILAYAH DARI GITHUB
+        // BONGKAR JSON WILAYAH DARI GITHUB & UPDATE TOMBOL GENERATE
         fetch(CONFIG.JSON_URL).then(r => {
             if (!r.ok) throw new Error("JSON tidak ditemukan"); return r.json();
         }).then(data => {
@@ -364,10 +375,18 @@
                 }
             }
             dbWilayah = flatData;
+            aktifkanTombolGenerate();
         }).catch(e => {
             console.error("Gagal memuat kota.json:", e);
             dbWilayah = [{ provinsi: "Jawa Timur", kota: "Surabaya", kecamatan: "Krembangan", desa: "Kemayoran", kodepos: "60111" }];
+            aktifkanTombolGenerate();
         });
+
+        function aktifkanTombolGenerate() {
+            const btn = document.getElementById('btn-generate');
+            btn.classList.remove('loading');
+            btn.innerHTML = '<i class="fa-solid fa-shuffle"></i> Acak Data';
+        }
 
         // ==========================================
         // FUNGSI ADMIN LOGIN/LOGOUT
@@ -436,20 +455,29 @@
                 } while(dbNames.includes(namaRaw) && loop < 50);
             }
             
-            // Simpan nama acak ke ROOT_FOLDER
-            db.ref(CONFIG.ROOT_FOLDER + 'used_names').push({ name: namaRaw, timestamp: Date.now() });
+            db.ref('used_names').push({ name: namaRaw, timestamp: Date.now() });
 
             const prx = CONFIG.HP_PREFIX[Math.floor(Math.random() * CONFIG.HP_PREFIX.length)];
             const hp = prx + Math.floor(Math.random() * 100000000).toString().padStart(8, '0');
 
+            let baseWilayah = dbWilayah;
+
+            if (CONFIG.FILTER_HANYA_JAWA === true) {
+                const jawaProvinces = ['JAWA TIMUR', 'JAWA TENGAH', 'JAWA BARAT', 'DKI JAKARTA', 'BANTEN', 'DI YOGYAKARTA', 'YOGYAKARTA'];
+                baseWilayah = dbWilayah.filter(w => jawaProvinces.some(j => (w.provinsi || "").toUpperCase().includes(j)));
+                
+                if (baseWilayah.length === 0) baseWilayah = dbWilayah;
+            }
+
             let wTarget = [];
             if(Math.random() < 0.30) {
-                wTarget = dbWilayah.filter(w => CONFIG.BIG_CITIES.some(kb => (w.kota||"").toUpperCase().includes(kb)));
-                if(wTarget.length === 0) wTarget = dbWilayah;
+                wTarget = baseWilayah.filter(w => CONFIG.BIG_CITIES.some(kb => (w.kota||"").toUpperCase().includes(kb)));
+                if(wTarget.length === 0) wTarget = baseWilayah;
             } else {
-                wTarget = dbWilayah.filter(w => !CONFIG.BIG_CITIES.some(kb => (w.kota||"").toUpperCase().includes(kb)));
-                if(wTarget.length === 0) wTarget = dbWilayah;
+                wTarget = baseWilayah.filter(w => !CONFIG.BIG_CITIES.some(kb => (w.kota||"").toUpperCase().includes(kb)));
+                if(wTarget.length === 0) wTarget = baseWilayah;
             }
+            
             const dataW = wTarget[Math.floor(Math.random() * wTarget.length)];
 
             let jalanRaw = "";
@@ -460,7 +488,6 @@
                 jalanRaw = dataW.jalan ? dataW.jalan : `Desa ${dataW.desa || dataW.kecamatan}`;
             }
 
-            // Tambahkan Patokan (Probabilitas 40%)
             let patokan = "";
             if (Math.random() < 0.4) {
                 patokan = ` (${CONFIG.PATOKAN[Math.floor(Math.random() * CONFIG.PATOKAN.length)]})`;
@@ -495,10 +522,20 @@
             const randomCard = dbShopee['ID_RANDOM_LOCKED'];
             let regs = Object.keys(dbShopee).filter(k => k !== 'ID_RANDOM_LOCKED').map(k => ({ key: k, ...dbShopee[k] }));
             
+            // LOGIKA PENGURUTAN BARU (Urutan -> Pinned -> Timestamp)
             regs.sort((a, b) => {
-                if(a.pinnedAt && !b.pinnedAt) return -1;
-                if(!a.pinnedAt && b.pinnedAt) return 1;
-                if(a.pinnedAt && b.pinnedAt) return Number(b.pinnedAt) - Number(a.pinnedAt);
+                const orderA = (a.order !== undefined && a.order !== null && a.order !== '') ? Number(a.order) : Infinity;
+                const orderB = (b.order !== undefined && b.order !== null && b.order !== '') ? Number(b.order) : Infinity;
+                
+                // 1. Prioritas Pertama: Nilai Urutan (1, 2, 3...)
+                if (orderA !== orderB) return orderA - orderB;
+
+                // 2. Prioritas Kedua: Status Pinned
+                if (a.pinnedAt && !b.pinnedAt) return -1;
+                if (!a.pinnedAt && b.pinnedAt) return 1;
+                if (a.pinnedAt && b.pinnedAt) return Number(b.pinnedAt) - Number(a.pinnedAt);
+                
+                // 3. Prioritas Ketiga: Waktu Pembaruan/Pembuatan
                 const timeA = Number(a.updatedAt || a.createdAt || 0);
                 const timeB = Number(b.updatedAt || b.createdAt || 0);
                 return timeB - timeA;
@@ -511,25 +548,28 @@
                 el.className = 'link-card';
                 el.style.border = `2px solid ${accent}`;
 
-                if(randomCard) {
-                    const title = randomCard.title ? randomCard.title.toUpperCase() : "LINK ACAK";
+                // Upaya pemulihan dari LocalStorage bila database kosong tapi ada di local
+                let titleRandom = (randomCard && randomCard.title) ? randomCard.title.toUpperCase() : localStorage.getItem('local_random_title');
+                if(!titleRandom) titleRandom = "LINK ACAK";
+
+                if(randomCard || localStorage.getItem('local_random_url')) {
                     el.innerHTML = `
                         <button class="copy-zone" style="background: ${accent}; color: white; border-right: 2px solid ${accent};" onclick="copyRandom(event, this)">
                             <i class="fa-regular fa-copy"></i>
                         </button>
                         <div class="content-zone" onclick="openRandom()">
                             <div class="text-info">
-                                <div class="card-title"><i class="fa-solid fa-bolt" style="color:${accent}; margin-right:5px;"></i> ${title}</div>
-                                <div class="card-subtitle">Sistem Daftar Link Acak</div>
+                                <div class="card-title"><i class="fa-solid fa-bolt" style="color:${accent}; margin-right:3px;"></i> ${titleRandom}</div>
+                                <div class="card-subtitle">Sistem Daftar Acak</div>
                             </div>
                         </div>
-                        <div class="admin-actions" style="display:${isAdmin ? 'flex' : 'none'}; padding-right:12px;">
+                        <div class="admin-actions" style="display:${isAdmin ? 'flex' : 'none'};">
                             <button class="btn-act btn-edit" onclick="openModal('modal-random-form')"><i class="fa-solid fa-pen"></i></button>
                         </div>`;
                 } else {
                     el.innerHTML = `
-                        <div class="content-zone" style="justify-content:center; color:${accent}; font-weight:700;" onclick="openModal('modal-random-form')">
-                            + SETUP KARTU LINK ACAK
+                        <div class="content-zone" style="justify-content:center; color:${accent}; font-weight:700; font-size:0.85em; text-align:center;" onclick="openModal('modal-random-form')">
+                            + SETUP ACAK
                         </div>`;
                 }
                 container.appendChild(el);
@@ -544,6 +584,7 @@
                 
                 const title = d.title ? d.title.toUpperCase() : "UNTITLED";
                 let badges = '';
+                if(d.order) badges += `<span class="badge badge-order">#${d.order}</span>`;
                 if(d.status) badges += `<span class="badge badge-status">${d.status.toUpperCase()}</span>`;
                 if(d.price) badges += `<span class="badge badge-price">${d.price}</span>`;
                 if(!badges) badges = `<span style="font-size:10px; opacity:0;">.</span>`;
@@ -558,7 +599,7 @@
                             <div class="card-subtitle">${badges}</div>
                         </div>
                     </div>
-                    <div class="admin-actions" style="display:${isAdmin ? 'flex' : 'none'}; padding-right:12px;">
+                    <div class="admin-actions" style="display:${isAdmin ? 'flex' : 'none'};">
                         <button class="btn-act btn-pin ${d.pinnedAt ? 'active' : ''}" onclick="togglePin('${d.key}', ${!!d.pinnedAt})"><i class="fa-solid fa-thumbtack"></i></button>
                         <button class="btn-act btn-edit" onclick="editCard('${d.key}')"><i class="fa-solid fa-pen"></i></button>
                         <button class="btn-act btn-del" onclick="deleteCard('${d.key}')"><i class="fa-solid fa-trash"></i></button>
@@ -581,9 +622,11 @@
 
         function copyRandom(e, btn) {
             e.stopPropagation();
-            const data = dbShopee['ID_RANDOM_LOCKED'];
-            if(!data || !data.url) return;
-            const links = data.url.split('\n').map(l=>l.trim()).filter(l=>l.startsWith('http'));
+            let data = dbShopee['ID_RANDOM_LOCKED'];
+            let textUrl = (data && data.url) ? data.url : localStorage.getItem('local_random_url');
+            
+            if(!textUrl) return;
+            const links = textUrl.split('\n').map(l=>l.trim()).filter(l=>l.startsWith('http'));
             if(links.length > 0) {
                 const acakLink = links[Math.floor(Math.random() * links.length)];
                 copyCardLink(e, acakLink, btn);
@@ -591,9 +634,11 @@
         }
 
         function openRandom() {
-            const data = dbShopee['ID_RANDOM_LOCKED'];
-            if(!data || !data.url) return customAlert("Info", "Belum ada link acak yang diatur.", "info");
-            const links = data.url.split('\n').map(l=>l.trim()).filter(l=>l.startsWith('http'));
+            let data = dbShopee['ID_RANDOM_LOCKED'];
+            let textUrl = (data && data.url) ? data.url : localStorage.getItem('local_random_url');
+
+            if(!textUrl) return customAlert("Info", "Belum ada link acak yang diatur.", "info");
+            const links = textUrl.split('\n').map(l=>l.trim()).filter(l=>l.startsWith('http'));
             if(links.length > 0) window.open(links[Math.floor(Math.random() * links.length)], '_blank');
         }
 
@@ -606,8 +651,8 @@
             }
             if(id === 'modal-random-form') {
                 const data = dbShopee['ID_RANDOM_LOCKED'] || {};
-                document.getElementById('random-name').value = data.title || '';
-                document.getElementById('random-url').value = data.url || '';
+                document.getElementById('random-name').value = data.title || localStorage.getItem('local_random_title') || '';
+                document.getElementById('random-url').value = data.url || localStorage.getItem('local_random_url') || '';
             }
         }
         
@@ -618,28 +663,41 @@
 
         function saveCard() {
             const key = document.getElementById('form-key').value;
+            const orderVal = document.getElementById('form-order').value;
             const data = {
                 title: document.getElementById('form-name').value,
                 url: document.getElementById('form-url').value,
+                order: orderVal ? parseInt(orderVal) : null,
                 price: document.getElementById('form-price').value,
                 status: document.getElementById('form-status').value,
                 updatedAt: Date.now()
             };
             if(!data.title || !data.url) return customAlert("Gagal", "Judul dan URL wajib diisi!", "danger");
-            
-            // Simpan ke ROOT_FOLDER
-            if(key) db.ref(CONFIG.ROOT_FOLDER + 'linkshopee/'+key).update(data);
-            else { data.createdAt = Date.now(); db.ref(CONFIG.ROOT_FOLDER + 'linkshopee').push(data); }
+            if(key) db.ref('linkshopee/'+key).update(data);
+            else { data.createdAt = Date.now(); db.ref('linkshopee').push(data); }
             closeModal('modal-form');
         }
 
         function saveRandomCard() {
-            // Simpan ke ROOT_FOLDER
-            db.ref(CONFIG.ROOT_FOLDER + 'linkshopee/ID_RANDOM_LOCKED').set({
-                title: document.getElementById('random-name').value,
-                url: document.getElementById('random-url').value,
+            const rTitle = document.getElementById('random-name').value;
+            const rUrl = document.getElementById('random-url').value;
+
+            // Simpan ke Firebase Database
+            db.ref('linkshopee/ID_RANDOM_LOCKED').set({
+                title: rTitle,
+                url: rUrl,
                 updatedAt: Date.now()
             });
+
+            // Simpan ke Penyimpanan Internal Browser (LocalStorage)
+            if(rUrl.trim() !== '') {
+                localStorage.setItem('local_random_title', rTitle);
+                localStorage.setItem('local_random_url', rUrl);
+            } else {
+                localStorage.removeItem('local_random_title');
+                localStorage.removeItem('local_random_url');
+            }
+
             closeModal('modal-random-form');
         }
 
@@ -649,6 +707,7 @@
             document.getElementById('form-key').value = key;
             document.getElementById('form-name').value = data.title || '';
             document.getElementById('form-url').value = data.url || '';
+            document.getElementById('form-order').value = data.order || '';
             document.getElementById('form-price').value = data.price || '';
             document.getElementById('form-status').value = data.status || '';
             document.getElementById('form-title').innerText = 'Edit Link';
@@ -656,14 +715,12 @@
         }
 
         function togglePin(key, isPinned) { 
-            // Update Pin di ROOT_FOLDER
-            db.ref(CONFIG.ROOT_FOLDER + 'linkshopee/'+key).update({ pinnedAt: isPinned ? null : Date.now() }); 
+            db.ref('linkshopee/'+key).update({ pinnedAt: isPinned ? null : Date.now() }); 
         }
 
         async function deleteCard(key) { 
             const confirm = await customAlert("Hapus Kartu", "Yakin ingin menghapus link ini secara permanen?", "confirm");
-            // Hapus dari ROOT_FOLDER
-            if(confirm) db.ref(CONFIG.ROOT_FOLDER + 'linkshopee/'+key).remove(); 
+            if(confirm) db.ref('linkshopee/'+key).remove(); 
         }
 
         // ==========================================
