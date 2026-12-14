@@ -17,26 +17,77 @@
         :root {
             --bg: #f4f7f6;
             --card-bg: #ffffff;
+            --pinned-bg: #e8f8ec;
             --input-bg: #f8fafc;
+            --action-bar-bg: rgba(15, 23, 42, 0.03);
+            --action-btn-bg: rgba(255, 255, 255, 0.85);
+            --action-btn-border: rgba(15, 23, 42, 0.08);
             --primary: #2563eb;
             --primary-hover: #1d4ed8;
             --text-dark: #1e293b;
             --text-gray: #64748b;
             --border: #cbd5e1;
             --success: #10b981;
+            --success-hover: #059669;
             --danger: #ef4444;
             --warning: #f59e0b;
             --nav-bg: rgba(255, 255, 255, 0.95);
+
+            /* STATUS COLOR CARDS (LIGHT MODE) */
+            --status-red-bg: #fdeaea;
+            --status-red-accent: #e41e3f;
+            --status-red-text: #b71c1c;
+
+            --status-blue-bg: #e7f3ff;
+            --status-blue-accent: #1877f2;
+            --status-blue-text: #0d47a1;
+
+            --status-purple-bg: #f3e8ff;
+            --status-purple-accent: #8e24aa;
+            --status-purple-text: #6a1b9a;
+
+            --status-sub-bg: rgba(255, 255, 255, 0.78);
+            --status-sub-text: #1e293b;
+
+            /* SUBMENU */
+            --submenu-bg: #ffffff;
+            --submenu-active-bg: #f1f5f9;
+            --submenu-divider: #e2e8f0;
         }
 
         [data-theme="dark"] {
             --bg: #0f172a;
             --card-bg: #1e293b;
+            --pinned-bg: rgba(16, 185, 129, 0.16);
             --input-bg: #0f172a;
+            --action-bar-bg: rgba(0, 0, 0, 0.22);
+            --action-btn-bg: rgba(30, 41, 59, 0.85);
+            --action-btn-border: rgba(255, 255, 255, 0.08);
             --text-dark: #f8fafc;
             --text-gray: #94a3b8;
             --border: #334155;
             --nav-bg: rgba(30, 41, 59, 0.95);
+
+            /* STATUS COLOR CARDS (DARK MODE) */
+            --status-red-bg: rgba(228, 30, 63, 0.18);
+            --status-red-accent: #f43f5e;
+            --status-red-text: #fda4af;
+
+            --status-blue-bg: rgba(24, 119, 242, 0.18);
+            --status-blue-accent: #3b82f6;
+            --status-blue-text: #93c5fd;
+
+            --status-purple-bg: rgba(142, 36, 170, 0.22);
+            --status-purple-accent: #a855f7;
+            --status-purple-text: #d8b4fe;
+
+            --status-sub-bg: rgba(15, 23, 42, 0.6);
+            --status-sub-text: #f8fafc;
+
+            /* SUBMENU */
+            --submenu-bg: #1e293b;
+            --submenu-active-bg: #334155;
+            --submenu-divider: #334155;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
@@ -74,115 +125,167 @@
         .gen-btn:hover { background: var(--primary-hover); }
         .gen-btn.loading { background: var(--danger); pointer-events: none; opacity: 0.9; }
 
-        /* CARD LIST - DIUBAH MENJADI 2 GRID KARTU KECIL */
-        .card-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        /* CARD LIST - 2 GRID KARTU PROPORSIONAL */
+        .card-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
         .link-card {
-            display: flex; background: var(--card-bg); border-radius: 10px; overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.02); min-height: 65px; transition: background 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+            transition: background 0.25s, border-color 0.25s, transform 0.15s;
+        }
+        .link-card.is-pinned { background: var(--pinned-bg); }
+        .link-card.status-red { background: var(--status-red-bg); }
+        .link-card.status-blue { background: var(--status-blue-bg); }
+        .link-card.status-purple { background: var(--status-purple-bg); }
+
+        .card-main {
+            display: flex;
+            align-items: stretch;
+            flex: 1;
+            min-height: 58px;
+            min-width: 0;
         }
 
-        /* Copy Button - Dikecilkan */
+        /* Copy Button */
         .copy-zone {
-            width: 45px; display: flex; justify-content: center; align-items: center; cursor: pointer; 
-            font-size: 16px; flex-shrink: 0; align-self: stretch; border: none; outline: none; transition: background 0.2s, color 0.2s;
+            width: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer; 
+            font-size: 15px;
+            flex-shrink: 0;
+            border: none;
+            outline: none;
+            transition: opacity 0.2s;
         }
+        .copy-zone:active { opacity: 0.85; }
         
-        /* Konten Kanan - Padding & Font Disesuaikan */
-        .content-zone { flex: 1; padding: 10px 8px; display: flex; justify-content: space-between; align-items: center; overflow: hidden; cursor: pointer;}
-        .text-info { display: flex; flex-direction: column; justify-content: center; overflow: hidden; height: 100%; width: 100%; }
-        .card-title { font-weight: 700; font-size: 0.8em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; letter-spacing: 0.5px;}
-        .card-subtitle { font-size: 0.65em; color: var(--text-gray); margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+        /* Konten Tengah/Kanan */
+        .content-zone {
+            flex: 1;
+            min-width: 0;
+            padding: 9px 10px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .text-info { display: flex; flex-direction: column; justify-content: center; overflow: hidden; width: 100%; min-width: 0; }
+        .card-title { font-weight: 700; font-size: 0.8em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; letter-spacing: 0.3px; line-height: 1.3; }
+        .card-subtitle { font-size: 0.68em; color: var(--text-gray); margin-top: 4px; display: flex; flex-wrap: nowrap; gap: 4px; align-items: center; max-width: 100%; overflow: hidden; }
         
-        .badge { padding: 2px 5px; border-radius: 4px; font-weight: 700; font-size: 0.8em; }
-        .badge-price { background: rgba(37, 99, 235, 0.15); color: var(--primary); }
-        .badge-status { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
-        .badge-order { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+        .badge { padding: 2px 6px; border-radius: 5px; font-weight: 700; font-size: 0.82em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .badge-price { background: rgba(37, 99, 235, 0.14); color: var(--primary); }
+        .badge-status { background: rgba(245, 158, 11, 0.16); color: var(--warning); }
+        .badge-order { background: rgba(16, 185, 129, 0.16); color: var(--success); flex-shrink: 0; }
+        .label-new {
+            color: var(--danger);
+            font-weight: 800;
+            font-size: 0.85em;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+        .badge-orig-title {
+            background: var(--status-sub-bg);
+            color: var(--status-sub-text);
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 0.92em;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
 
-        /* Admin Buttons - Dirapikan untuk Grid */
+        /* Action Bar Horizontal di Bagian Bawah Kartu */
         .admin-actions { 
             display: none; 
-            flex-direction: column; 
-            gap: 2px; 
-            padding: 0 6px 0 4px; 
-            justify-content: center; 
-            align-items: center;
-            border-left: 1px dashed var(--border);
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            padding: 5px 6px;
+            background: var(--action-bar-bg);
+            border-top: 1px solid var(--action-btn-border);
+        }
+        .admin-actions.single-action {
+            grid-template-columns: 1fr;
         }
         .btn-act { 
-            width: 24px; 
-            height: 24px; 
-            border-radius: 6px; 
-            border: none;
+            width: 100%;
+            height: 28px; 
+            border-radius: 7px; 
+            border: 1px solid var(--action-btn-border);
             cursor: pointer; 
             display: flex; 
             justify-content: center; 
             align-items: center; 
+            gap: 5px;
             font-size: 12px; 
-            background: transparent;
+            font-weight: 700;
+            background: var(--action-btn-bg);
             color: var(--text-gray); 
-            transition: all 0.2s;
+            transition: all 0.18s;
         }
-        .btn-act:hover { background: var(--input-bg); color: var(--primary); }
-        .btn-pin.active { color: var(--warning); background: rgba(245, 158, 11, 0.15); }
-        .btn-del:hover { color: var(--danger); background: rgba(239, 68, 68, 0.15); }
+        .btn-act:hover { color: var(--primary); border-color: rgba(37, 99, 235, 0.3); }
+        .btn-act:active { transform: scale(0.96); }
 
-        /* PUBLIC LINK CARD SPECIFICS (TANPA LOGIN + CENTANG HIJAU) */
-        .pub-copy-zone {
-            width: 34px; display: flex; justify-content: center; align-items: center; cursor: pointer;
-            font-size: 14px; flex-shrink: 0; align-self: stretch; border: none; outline: none; transition: background 0.2s, color 0.2s;
-        }
-        .pub-content-zone {
-            flex: 1; padding: 8px 6px; display: flex; justify-content: space-between; align-items: center; overflow: hidden; cursor: pointer;
-        }
-        .pub-actions {
+        .btn-menu.active-checked { color: #ffffff; background: var(--success); border-color: transparent; }
+        .btn-menu.active-checked:hover { color: #ffffff; background: var(--success-hover); }
+        .btn-menu.active-red { color: #ffffff; background: var(--status-red-accent); border-color: transparent; }
+        .btn-menu.active-blue { color: #ffffff; background: var(--status-blue-accent); border-color: transparent; }
+        .btn-menu.active-purple { color: #ffffff; background: var(--status-purple-accent); border-color: transparent; }
+
+        .btn-del { color: var(--danger); background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.16); }
+        .btn-del:hover { color: #ffffff; background: var(--danger); border-color: transparent; }
+
+        /* SUBMENU GARIS 3 */
+        .card-submenu {
+            position: fixed;
+            z-index: 2000;
+            min-width: 170px;
+            background: var(--submenu-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+            padding: 6px;
             display: flex;
             flex-direction: column;
             gap: 2px;
-            padding: 0 3px;
-            justify-content: center;
-            align-items: center;
-            border-left: 1px dashed var(--border);
-            flex-shrink: 0;
         }
-        .pub-btn-act {
-            width: 22px;
-            height: 22px;
-            border-radius: 5px;
-            border: none;
-            cursor: pointer;
+        .card-submenu-divider {
+            height: 1px;
+            background: var(--submenu-divider);
+            margin: 3px 4px;
+        }
+        .card-submenu-item {
             display: flex;
-            justify-content: center;
             align-items: center;
-            font-size: 11px;
+            justify-content: space-between;
+            gap: 8px;
+            width: 100%;
+            padding: 8px 10px;
+            border: none;
+            border-radius: 7px;
             background: transparent;
-            color: var(--text-gray);
-            transition: all 0.2s;
-        }
-        .pub-btn-act:hover { background: var(--input-bg); color: var(--primary); }
-        .pub-btn-del:hover { color: var(--danger); background: rgba(239, 68, 68, 0.15); }
-        .check-zone {
-            width: 28px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            color: var(--text-dark);
+            font-size: 13px;
+            font-weight: 700;
+            text-align: left;
             cursor: pointer;
-            font-size: 14px;
-            flex-shrink: 0;
-            align-self: stretch;
-            border: none;
-            border-left: 1px solid rgba(16, 185, 129, 0.25);
-            outline: none;
-            background: rgba(16, 185, 129, 0.12);
-            color: var(--success);
-            transition: background 0.2s, color 0.2s;
+            transition: background 0.15s;
         }
-        .check-zone:hover {
-            background: rgba(16, 185, 129, 0.24);
-        }
-        .check-zone.checked {
-            background: var(--success);
-            color: #ffffff;
-        }
+        .card-submenu-item:hover:not(:disabled) { background: var(--submenu-active-bg); }
+        .card-submenu-item.is-active { background: var(--submenu-active-bg); }
+        .card-submenu-item:disabled { opacity: 0.4; cursor: not-allowed; }
+        .card-submenu-item.is-active:disabled { opacity: 1; }
 
         /* FLOATING BUTTON */
         .fab {
@@ -219,7 +322,7 @@
         .btn-confirm { background: var(--primary); color: white; }
         .btn-danger { background: var(--danger); color: white; }
 
-        /* STATIC POPUP STYLES (CATATAN & LINK MENU - POSISI & UKURAN DIKUNCI STATIS) */
+        /* STATIC POPUP STYLES (CATATAN & LINK MENU - POSISI STATIS & RINGKAS) */
         #modal-notes-list, #modal-note-view, #modal-note-form,
         #modal-public-links, #modal-public-link-form {
             z-index: 1020;
@@ -228,7 +331,7 @@
             padding: 70px 15px 20px 15px;
             transition: none;
         }
-        #modal-public-link-form {
+        #modal-note-view, #modal-note-form, #modal-public-link-form {
             z-index: 1030;
         }
         #modal-notes-list .modal-box,
@@ -249,28 +352,28 @@
             padding: 18px;
         }
         .note-view-box {
-            max-width: 440px;
-            height: 460px;
+            max-width: 380px;
+            height: 245px;
             max-height: calc(100vh - 90px);
             display: flex;
             flex-direction: column;
-            padding: 20px;
+            padding: 18px;
         }
         .note-form-box {
-            max-width: 440px;
-            height: 420px;
+            max-width: 380px;
+            height: 285px;
             max-height: calc(100vh - 90px);
             display: flex;
             flex-direction: column;
-            padding: 20px;
+            padding: 18px;
         }
         .pub-link-form-box {
-            max-width: 400px;
-            height: 430px;
+            max-width: 380px;
+            height: 425px;
             max-height: calc(100vh - 90px);
             display: flex;
             flex-direction: column;
-            padding: 20px;
+            padding: 18px;
             overflow-y: auto;
         }
         .notes-scroll-area {
@@ -288,7 +391,7 @@
             align-items: stretch;
             cursor: pointer;
             box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-            height: 96px;
+            height: 92px;
             flex-shrink: 0;
             overflow: hidden;
             transition: background 0.2s, border-color 0.2s;
@@ -321,15 +424,15 @@
             background: var(--input-bg);
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 14px;
+            padding: 12px;
             font-size: 0.9em;
-            line-height: 1.55;
+            line-height: 1.5;
             color: var(--text-dark);
             white-space: pre-wrap;
             word-break: break-word;
             flex: 1;
             overflow-y: auto;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         .text-link {
             color: var(--primary);
@@ -343,7 +446,7 @@
         }
         .btn-note-action {
             flex: 1;
-            height: 40px;
+            height: 38px;
             border-radius: 8px;
             border: none;
             font-weight: 700;
@@ -446,8 +549,8 @@
                 <div class="modal-title">Admin Access</div>
                 <button class="nav-icon" onclick="closeModal('modal-login')" style="font-size:18px;"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <div class="form-group"><input type="email" id="log-email" class="form-input"></div>
-            <div class="form-group"><input type="password" id="log-pass" class="form-input"></div>
+            <div class="form-group"><input type="email" id="log-email" class="form-input" placeholder="Email"></div>
+            <div class="form-group"><input type="password" id="log-pass" class="form-input" placeholder="Password"></div>
             <label class="check-wrap"><input type="checkbox" id="log-remember" checked> Ingat kredensial saya</label>
             <button class="btn-submit" onclick="login()">Log In</button>
         </div>
@@ -462,7 +565,7 @@
             <input type="hidden" id="form-key">
             <div class="form-group"><label>Judul Kartu</label><input type="text" id="form-name" class="form-input" style="text-transform: uppercase;"></div>
             <div class="form-group"><label>URL / Link</label><textarea id="form-url" class="form-input" style="resize: vertical; height: 70px;"></textarea></div>
-            <div class="form-group"><label>Urutan (Opsional)</label><input type="number" id="form-order" class="form-input" placeholder="Misal: 1"></div>
+            <div class="form-group"><label>Nomor Urutan Tetap (Opsional)</label><input type="number" id="form-order" min="1" class="form-input" placeholder="Misal: 1, 2, 3..."></div>
             <div style="display: flex; gap: 10px;">
                 <div class="form-group" style="flex: 1;"><label>Harga (Opsional)</label><input type="text" id="form-price" class="form-input" onkeyup="formatRupiah(this)"></div>
                 <div class="form-group" style="flex: 1;"><label>Status (Opsional)</label><input type="text" id="form-status" class="form-input" style="text-transform: uppercase;"></div>
@@ -483,7 +586,7 @@
         </div>
     </div>
 
-    <!-- MODAL MENU LINK PUBLIK (TANPA LOGIN + CENTANG HIJAU) -->
+    <!-- MODAL MENU LINK PUBLIK (TANPA LOGIN + ADAPTASI TAMPILAN KARTU BARU) -->
     <div id="modal-public-links" class="modal">
         <div class="modal-box notes-modal-box">
             <div class="modal-header" style="margin-bottom: 12px; flex-shrink: 0;">
@@ -500,14 +603,14 @@
     <!-- MODAL FORM TAMBAH / EDIT LINK PUBLIK -->
     <div id="modal-public-link-form" class="modal">
         <div class="modal-box pub-link-form-box">
-            <div class="modal-header" style="margin-bottom: 14px; flex-shrink: 0;">
+            <div class="modal-header" style="margin-bottom: 12px; flex-shrink: 0;">
                 <div class="modal-title" id="pub-form-title">Tambah Link</div>
                 <button class="nav-icon" onclick="closeModal('modal-public-link-form')" style="font-size:18px;"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <input type="hidden" id="pub-form-key">
             <div class="form-group" style="margin-bottom: 10px;"><label>Judul Kartu</label><input type="text" id="pub-form-name" class="form-input" style="text-transform: uppercase; padding: 10px;"></div>
-            <div class="form-group" style="margin-bottom: 10px;"><label>URL / Link</label><textarea id="pub-form-url" class="form-input" style="resize: none; height: 60px; padding: 10px;"></textarea></div>
-            <div class="form-group" style="margin-bottom: 10px;"><label>Urutan (Opsional)</label><input type="number" id="pub-form-order" class="form-input" placeholder="Misal: 1" style="padding: 10px;"></div>
+            <div class="form-group" style="margin-bottom: 10px;"><label>URL / Link</label><textarea id="pub-form-url" class="form-input" style="resize: none; height: 58px; padding: 10px;"></textarea></div>
+            <div class="form-group" style="margin-bottom: 10px;"><label>Nomor Urutan Tetap (Opsional)</label><input type="number" id="pub-form-order" min="1" class="form-input" placeholder="Misal: 1, 2, 3..." style="padding: 10px;"></div>
             <div style="display: flex; gap: 10px; margin-bottom: 12px;">
                 <div class="form-group" style="flex: 1; margin-bottom: 0;"><label>Harga (Opsional)</label><input type="text" id="pub-form-price" class="form-input" onkeyup="formatRupiah(this)" style="padding: 10px;"></div>
                 <div class="form-group" style="flex: 1; margin-bottom: 0;"><label>Status (Opsional)</label><input type="text" id="pub-form-status" class="form-input" style="text-transform: uppercase; padding: 10px;"></div>
@@ -530,12 +633,12 @@
         </div>
     </div>
 
-    <!-- MODAL DETAIL CATATAN -->
+    <!-- MODAL DETAIL CATATAN (RINGKAS & STATIS) -->
     <div id="modal-note-view" class="modal">
         <div class="modal-box note-view-box">
-            <div class="modal-header" style="margin-bottom: 10px; flex-shrink: 0;">
+            <div class="modal-header" style="margin-bottom: 8px; flex-shrink: 0;">
                 <div style="overflow: hidden; padding-right: 8px;">
-                    <div id="view-tag" style="font-size: 0.72em; font-weight: 700; color: var(--text-gray); margin-bottom: 3px;"></div>
+                    <div id="view-tag" style="font-size: 0.72em; font-weight: 700; color: var(--text-gray); margin-bottom: 2px;"></div>
                     <div class="modal-title" id="view-title" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
                 </div>
                 <button class="nav-icon" onclick="closeModal('modal-note-view')" style="font-size:18px; flex-shrink: 0;"><i class="fa-solid fa-xmark"></i></button>
@@ -555,22 +658,22 @@
         </div>
     </div>
 
-    <!-- MODAL FORM TAMBAH / EDIT CATATAN -->
+    <!-- MODAL FORM TAMBAH / EDIT CATATAN (RAMPING & RINGKAS) -->
     <div id="modal-note-form" class="modal">
         <div class="modal-box note-form-box">
-            <div class="modal-header" style="margin-bottom: 14px; flex-shrink: 0;">
+            <div class="modal-header" style="margin-bottom: 10px; flex-shrink: 0;">
                 <div class="modal-title" id="note-form-title">Tambah Catatan</div>
                 <button class="nav-icon" onclick="closeModal('modal-note-form')" style="font-size:18px;"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <div class="form-group" style="flex-shrink: 0;">
-                <label>Judul (Kosongkan untuk nomor otomatis)</label>
-                <input type="text" id="note-title" class="form-input" placeholder="Otomatis 1, 2, 3...">
+            <div class="form-group" style="margin-bottom: 10px; flex-shrink: 0;">
+                <label style="font-size: 0.8em; margin-bottom: 4px;">Judul (Kosongkan untuk nomor otomatis)</label>
+                <input type="text" id="note-title" class="form-input" style="padding: 9px 11px; font-size: 0.9em;" placeholder="Otomatis 1, 2, 3...">
             </div>
-            <div class="form-group" style="flex: 1; display: flex; flex-direction: column; margin-bottom: 14px;">
-                <label>Isi Catatan</label>
-                <textarea id="note-content" class="form-input" style="flex: 1; resize: none;" placeholder="Tulis catatan di sini..."></textarea>
+            <div class="form-group" style="margin-bottom: 12px; flex-shrink: 0;">
+                <label style="font-size: 0.8em; margin-bottom: 4px;">Isi Catatan</label>
+                <textarea id="note-content" class="form-input" style="height: 82px; padding: 9px 11px; font-size: 0.9em; resize: none;" placeholder="Tulis catatan di sini..."></textarea>
             </div>
-            <button class="btn-submit" style="height: 46px; padding: 0 14px; flex-shrink: 0;" onclick="saveNote()">Simpan Catatan</button>
+            <button class="btn-submit" style="height: 42px; padding: 0 14px; font-size: 0.95em; flex-shrink: 0;" onclick="saveNote()">Simpan Catatan</button>
         </div>
     </div>
 
@@ -615,13 +718,212 @@
         let dbWilayah = [];
         let dbNames = [];
         let isAdmin = false;
+        let openSubmenuState = null; // { scope: 'main'|'public', key: string }
         const colors = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4'];
+        const FB_PUSH_CHARS = '-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz';
+
+        const COLOR_STATUS_CONFIG = {
+            red: {
+                label: 'MERAH',
+                priority: 1,
+                cardClass: 'status-red',
+                menuClass: 'active-red',
+                accentVar: 'var(--status-red-accent)',
+                textVar: 'var(--status-red-text)',
+                dotColor: '#e41e3f'
+            },
+            blue: {
+                label: 'BIRU',
+                priority: 2,
+                cardClass: 'status-blue',
+                menuClass: 'active-blue',
+                accentVar: 'var(--status-blue-accent)',
+                textVar: 'var(--status-blue-text)',
+                dotColor: '#1877f2'
+            },
+            purple: {
+                label: 'UNGU',
+                priority: 3,
+                cardClass: 'status-purple',
+                menuClass: 'active-purple',
+                accentVar: 'var(--status-purple-accent)',
+                textVar: 'var(--status-purple-text)',
+                dotColor: '#8e24aa'
+            }
+        };
 
         function toTitleCase(str) {
             if (!str) return "";
             return str.toLowerCase().replace(/(?:^|\s|-)\w/g, match => match.toUpperCase());
         }
-        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        function closeModal(id) { 
+            closeCardSubmenu();
+            document.getElementById(id).classList.remove('active'); 
+        }
+
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function escapeJSAttr(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/\\/g, '\\\\')
+                .replace(/'/g, "\\'")
+                .replace(/"/g, '&quot;')
+                .replace(/\r/g, '')
+                .replace(/\n/g, '\\n');
+        }
+
+        function isBackupLinkValue(val) {
+            if (!val) return false;
+            return /^https?:\/\//i.test(String(val).trim());
+        }
+
+        // ==========================================
+        // HELPER INTEGRASI URUTAN, STATUS WARNA & CEKLIST
+        // ==========================================
+        function extractFirebasePushTimestamp(key) {
+            if (!key || typeof key !== 'string' || key.length !== 20) return 0;
+            let time = 0;
+            for (let i = 0; i < 8; i++) {
+                const idx = FB_PUSH_CHARS.indexOf(key.charAt(i));
+                if (idx === -1) return 0;
+                time = time * 64 + idx;
+            }
+            if (time < 1577836800000 || time > Date.now() + 86400000) return 0;
+            return time;
+        }
+
+        function getCardCreatedTime(item) {
+            if (item && typeof item.createdAt === 'number' && !isNaN(item.createdAt) && item.createdAt > 0) {
+                return item.createdAt;
+            }
+            const pushTime = extractFirebasePushTimestamp(item && item.key);
+            if (pushTime > 0) return pushTime;
+            if (item && typeof item.updatedAt === 'number' && !isNaN(item.updatedAt) && item.updatedAt > 0) {
+                return item.updatedAt;
+            }
+            return 0;
+        }
+
+        function getLatestNewCardKey(regs) {
+            if (!Array.isArray(regs) || regs.length === 0) return null;
+            let latest = null;
+            let latestTime = -1;
+
+            regs.forEach(item => {
+                const t = getCardCreatedTime(item);
+                if (
+                    !latest ||
+                    t > latestTime ||
+                    (t === latestTime && String(item.key) > String(latest.key))
+                ) {
+                    latest = item;
+                    latestTime = t;
+                }
+            });
+
+            if (!latest) return null;
+            if (latest.hideNewBadge === true) return null;
+            if (getColorStatus(latest) || isCardPinned(latest) || getColorLabel(latest)) return null;
+            return latest.key;
+        }
+
+        function getOrderNum(item) {
+            if (item.orderNum !== undefined && item.orderNum !== null && item.orderNum !== '' && !isNaN(Number(item.orderNum))) {
+                return Number(item.orderNum);
+            }
+            if (item.order !== undefined && item.order !== null && item.order !== '' && !isNaN(Number(item.order))) {
+                return Number(item.order);
+            }
+            return null;
+        }
+
+        function getColorStatus(item) {
+            if (!item || !item.colorStatus) return null;
+            return COLOR_STATUS_CONFIG[item.colorStatus] ? item.colorStatus : null;
+        }
+
+        function getColorLabel(item) {
+            if (!item || !item.colorLabel) return null;
+            return COLOR_STATUS_CONFIG[item.colorLabel] ? item.colorLabel : null;
+        }
+
+        function isCardPinned(item) {
+            if (getColorStatus(item)) return false;
+            if (typeof item.isPinned === 'boolean') return item.isPinned;
+            return !!item.pinnedAt;
+        }
+
+        function getActiveColorOwners(dataMap) {
+            const owners = { red: null, blue: null, purple: null };
+            Object.keys(dataMap || {}).forEach(k => {
+                if (k === 'ID_RANDOM_LOCKED') return;
+                const c = getColorStatus(dataMap[k]);
+                if (c && !owners[c]) owners[c] = k;
+            });
+            return owners;
+        }
+
+        function getPriorityGroup(item) {
+            if (getColorStatus(item)) return 0; // Paling atas
+
+            const hasNum = getOrderNum(item) !== null;
+            const isPinned = isCardPinned(item);
+
+            if (hasNum && isPinned) return 1;   // Kelompok 1: Berisi angka + ceklist
+            if (hasNum && !isPinned) return 2;  // Kelompok 2: Berisi angka saja
+            if (!hasNum && isPinned) return 3;  // Kelompok 3: Tanpa angka + ceklist
+            return 4;                           // Kelompok 4: Tanpa angka + tidak ceklist
+        }
+
+        function sortLinkItems(items) {
+            items.sort((a, b) => {
+                const groupA = getPriorityGroup(a);
+                const groupB = getPriorityGroup(b);
+                if (groupA !== groupB) return groupA - groupB;
+
+                if (groupA === 0) {
+                    const pA = COLOR_STATUS_CONFIG[getColorStatus(a)].priority;
+                    const pB = COLOR_STATUS_CONFIG[getColorStatus(b)].priority;
+                    if (pA !== pB) return pA - pB;
+                }
+
+                if (groupA === 1 || groupA === 2) {
+                    const numA = getOrderNum(a);
+                    const numB = getOrderNum(b);
+                    if (numA !== numB) return numA - numB;
+
+                    const hasCreatedA = typeof a.createdAt === 'number';
+                    const hasCreatedB = typeof b.createdAt === 'number';
+                    if (hasCreatedA && hasCreatedB && a.createdAt !== b.createdAt) {
+                        return a.createdAt - b.createdAt;
+                    }
+                    if (hasCreatedA !== hasCreatedB) {
+                        return hasCreatedA ? 1 : -1;
+                    }
+                    return a.key.localeCompare(b.key);
+                }
+
+                const timeA = Number(a.updatedAt || 0);
+                const timeB = Number(b.updatedAt || 0);
+                if (timeA !== timeB) return timeB - timeA;
+                return b.key.localeCompare(a.key);
+            });
+        }
+
+        function closeCardSubmenu() {
+            const existing = document.getElementById('card-action-submenu');
+            if (existing) existing.remove();
+            openSubmenuState = null;
+        }
 
         // ==========================================
         // OTENTIKASI & REALTIME DATABASE
@@ -743,7 +1045,7 @@
         }
 
         // ==========================================
-        // GENERATOR DATA ACAK
+        // GENERATOR DATA ACAK (FILTER JAWA BAWAAN)
         // ==========================================
         function generateData() {
             if(dbWilayah.length === 0) return customAlert("Tunggu", "Database wilayah sedang dimuat...", "info");
@@ -817,33 +1119,287 @@
         }
 
         // ==========================================
+        // SUBMENU GARIS 3 & STATUS KARTU (UTAMA & MENU LINK)
+        // ==========================================
+        function toggleCardSubmenu(event, scope, key, btnElement) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            if (openSubmenuState && openSubmenuState.scope === scope && openSubmenuState.key === key) {
+                closeCardSubmenu();
+                return;
+            }
+
+            closeCardSubmenu();
+
+            const dataMap = scope === 'public' ? dbPublicLinks : dbShopee;
+            const item = dataMap[key];
+            if (!item) return;
+
+            const currentColor = getColorStatus(item);
+            const isChecked = isCardPinned(item);
+            const isNormal = !currentColor && !isChecked;
+            const activeOwners = getActiveColorOwners(dataMap);
+
+            const canSelectColor = (colorKey) => {
+                if (currentColor) return false;
+                if (activeOwners[colorKey] && activeOwners[colorKey] !== key) return false;
+                return true;
+            };
+
+            const menu = document.createElement('div');
+            menu.id = 'card-action-submenu';
+            menu.className = 'card-submenu';
+
+            const options = [
+                {
+                    label: 'Ceklist',
+                    icon: '<i class="fa-solid fa-check" style="color:var(--success); width:16px; text-align:center;"></i>',
+                    active: isChecked,
+                    disabled: false,
+                    textColor: 'var(--text-dark)',
+                    onClick: () => setCardStatus(scope, key, 'checked')
+                },
+                {
+                    label: 'Merah',
+                    icon: `<span style="width:12px; height:12px; border-radius:50%; background:${COLOR_STATUS_CONFIG.red.dotColor}; display:inline-block; margin:0 2px;"></span>`,
+                    active: currentColor === 'red',
+                    disabled: !canSelectColor('red'),
+                    textColor: 'var(--status-red-text)',
+                    onClick: () => setCardStatus(scope, key, 'red')
+                },
+                {
+                    label: 'Biru',
+                    icon: `<span style="width:12px; height:12px; border-radius:50%; background:${COLOR_STATUS_CONFIG.blue.dotColor}; display:inline-block; margin:0 2px;"></span>`,
+                    active: currentColor === 'blue',
+                    disabled: !canSelectColor('blue'),
+                    textColor: 'var(--status-blue-text)',
+                    onClick: () => setCardStatus(scope, key, 'blue')
+                },
+                {
+                    label: 'Ungu',
+                    icon: `<span style="width:12px; height:12px; border-radius:50%; background:${COLOR_STATUS_CONFIG.purple.dotColor}; display:inline-block; margin:0 2px;"></span>`,
+                    active: currentColor === 'purple',
+                    disabled: !canSelectColor('purple'),
+                    textColor: 'var(--status-purple-text)',
+                    onClick: () => setCardStatus(scope, key, 'purple')
+                },
+                {
+                    label: 'Normal',
+                    icon: '<i class="fa-solid fa-rotate-left" style="color:var(--text-gray); width:16px; text-align:center;"></i>',
+                    active: isNormal,
+                    disabled: false,
+                    textColor: 'var(--text-dark)',
+                    dividerTop: true,
+                    onClick: () => setCardStatus(scope, key, 'normal')
+                }
+            ];
+
+            options.forEach(opt => {
+                if (opt.dividerTop) {
+                    const divider = document.createElement('div');
+                    divider.className = 'card-submenu-divider';
+                    menu.appendChild(divider);
+                }
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'card-submenu-item' + (opt.active ? ' is-active' : '');
+                btn.disabled = opt.disabled;
+                btn.style.color = opt.textColor;
+
+                const rightIndicator = opt.active
+                    ? '<i class="fa-solid fa-circle-check" style="font-size:11px; color:var(--success);"></i>'
+                    : (opt.disabled ? '<i class="fa-solid fa-lock" style="font-size:10px; color:var(--text-gray);"></i>' : '');
+
+                btn.innerHTML = `
+                    <span style="display:flex; align-items:center; gap:8px;">
+                        ${opt.icon}
+                        <span>${opt.label}</span>
+                    </span>
+                    ${rightIndicator}
+                `;
+
+                if (!opt.disabled) {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        opt.onClick();
+                    });
+                }
+
+                menu.appendChild(btn);
+            });
+
+            menu.addEventListener('click', (e) => e.stopPropagation());
+            document.body.appendChild(menu);
+            openSubmenuState = { scope, key };
+
+            const rect = btnElement.getBoundingClientRect();
+            const menuRect = menu.getBoundingClientRect();
+            let left = rect.left;
+            if (left + menuRect.width > window.innerWidth - 10) {
+                left = window.innerWidth - menuRect.width - 10;
+            }
+            if (left < 10) left = 10;
+
+            let top = rect.bottom + 6;
+            if (top + menuRect.height > window.innerHeight - 10) {
+                top = rect.top - menuRect.height - 6;
+            }
+            if (top < 10) top = 10;
+
+            menu.style.left = `${left}px`;
+            menu.style.top = `${top}px`;
+        }
+
+        async function setCardStatus(scope, key, status) {
+            closeCardSubmenu();
+            const dataMap = scope === 'public' ? dbPublicLinks : dbShopee;
+            const basePath = scope === 'public' ? getPublicLinksPath() : (CONFIG.ROOT_FOLDER + 'linkshopee');
+            const item = dataMap[key];
+            if (!item) return;
+
+            const currentColor = getColorStatus(item);
+            const existingLabel = getColorLabel(item);
+            const activeOwners = getActiveColorOwners(dataMap);
+
+            if (status === 'checked') {
+                const nextLabel = currentColor || existingLabel || null;
+                db.ref(`${basePath}/${key}`).update({
+                    isPinned: true,
+                    pinnedAt: null,
+                    colorStatus: null,
+                    colorLabel: nextLabel,
+                    hideNewBadge: true,
+                    updatedAt: Date.now()
+                });
+                return;
+            }
+
+            if (status === 'normal') {
+                db.ref(`${basePath}/${key}`).update({
+                    isPinned: false,
+                    pinnedAt: null,
+                    colorStatus: null,
+                    colorLabel: null,
+                    hideNewBadge: true,
+                    updatedAt: Date.now()
+                });
+                return;
+            }
+
+            if (COLOR_STATUS_CONFIG[status]) {
+                if (currentColor) {
+                    if (currentColor !== status) {
+                        await customAlert("Status Terkunci", `Kartu ini sedang dalam kondisi ${COLOR_STATUS_CONFIG[currentColor].label}. Ubah ke Normal atau Ceklist terlebih dahulu.`, "info");
+                    }
+                    return;
+                }
+
+                if (activeOwners[status] && activeOwners[status] !== key) {
+                    await customAlert("Warna Sedang Aktif", `Sudah ada kartu lain dengan status ${COLOR_STATUS_CONFIG[status].label}. Nonaktifkan kartu tersebut terlebih dahulu.`, "info");
+                    return;
+                }
+
+                db.ref(`${basePath}/${key}`).update({
+                    isPinned: false,
+                    pinnedAt: null,
+                    colorStatus: status,
+                    colorLabel: null,
+                    hideNewBadge: true,
+                    updatedAt: Date.now()
+                });
+            }
+        }
+
+        function buildLinkCardElement(d, index, scope, showActionBar, latestNewCardKey) {
+            const defaultAccent = colors[index % colors.length];
+            const colorKey = getColorStatus(d);
+            const colorCfg = colorKey ? COLOR_STATUS_CONFIG[colorKey] : null;
+            const pinned = isCardPinned(d);
+            const orderVal = getOrderNum(d);
+            const isNewestCard = (d.key === latestNewCardKey);
+
+            const el = document.createElement('div');
+            let cardClass = 'link-card';
+            let borderAccent = defaultAccent;
+            let menuBtnClass = 'btn-act btn-menu';
+
+            if (colorCfg) {
+                cardClass += ' ' + colorCfg.cardClass;
+                borderAccent = colorCfg.accentVar;
+                menuBtnClass += ' ' + colorCfg.menuClass;
+            } else if (pinned) {
+                cardClass += ' is-pinned';
+                borderAccent = 'var(--success)';
+                menuBtnClass += ' active-checked';
+            }
+
+            el.className = cardClass;
+            el.style.border = `2px solid ${borderAccent}`;
+
+            const titleRaw = d.title ? d.title.toUpperCase() : "UNTITLED";
+            const safeTitle = escapeHTML(titleRaw);
+            const safeUrlAttr = escapeJSAttr(d.url || '');
+
+            let textInfoHTML = '';
+            if (colorCfg) {
+                textInfoHTML = `
+                    <div class="card-title" style="color:${colorCfg.textVar};">${colorCfg.label}</div>
+                    <div class="card-subtitle">
+                        <span class="badge-orig-title">${safeTitle}</span>
+                    </div>
+                `;
+            } else {
+                const checkIcon = pinned ? `<i class="fa-solid fa-check" style="color:var(--success); margin-right:4px;"></i>` : '';
+                let badges = '';
+                if (orderVal !== null) badges += `<span class="badge badge-order">#${orderVal}</span>`;
+                if (isNewestCard) badges += `<span class="label-new">BARU</span>`;
+                if (d.status) badges += `<span class="badge badge-status">${escapeHTML(d.status.toUpperCase())}</span>`;
+                if (d.price && !isBackupLinkValue(d.price)) badges += `<span class="badge badge-price">${escapeHTML(d.price)}</span>`;
+                if (!badges) badges = `<span style="font-size:10px; opacity:0;">.</span>`;
+
+                textInfoHTML = `
+                    <div class="card-title">${checkIcon}${safeTitle}</div>
+                    <div class="card-subtitle">${badges}</div>
+                `;
+            }
+
+            const editHandler = scope === 'public' ? `editPublicLink(event, '${d.key}')` : `editCard('${d.key}')`;
+            const deleteHandler = scope === 'public' ? `deletePublicLink(event, '${d.key}')` : `deleteCard('${d.key}')`;
+
+            el.innerHTML = `
+                <div class="card-main">
+                    <button type="button" class="copy-zone" style="background: ${borderAccent}; color: white;" onclick="copyCardLink(event, '${safeUrlAttr}', this)" title="Salin Link">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                    <div class="content-zone" onclick="openCardUrl('${safeUrlAttr}')">
+                        <div class="text-info">
+                            ${textInfoHTML}
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-actions" style="display:${showActionBar ? 'grid' : 'none'};">
+                    <button type="button" class="${menuBtnClass}" title="Menu Status" onclick="toggleCardSubmenu(event, '${scope}', '${d.key}', this)"><i class="fa-solid fa-bars"></i></button>
+                    <button type="button" class="btn-act btn-edit" title="Edit Kartu" onclick="${editHandler}"><i class="fa-solid fa-pen"></i></button>
+                    <button type="button" class="btn-act btn-del" title="Hapus Kartu" onclick="${deleteHandler}"><i class="fa-solid fa-trash"></i></button>
+                </div>`;
+            return el;
+        }
+
+        // ==========================================
         // RENDER UI KARTU UTAMA
         // ==========================================
         function renderCards() {
+            closeCardSubmenu();
             const container = document.getElementById('cards-container');
             container.innerHTML = "";
 
             const randomCard = dbShopee['ID_RANDOM_LOCKED'];
             let regs = Object.keys(dbShopee).filter(k => k !== 'ID_RANDOM_LOCKED').map(k => ({ key: k, ...dbShopee[k] }));
+            const latestNewCardKey = getLatestNewCardKey(regs);
             
-            // LOGIKA PENGURUTAN BARU (Urutan -> Pinned -> Timestamp)
-            regs.sort((a, b) => {
-                const orderA = (a.order !== undefined && a.order !== null && a.order !== '') ? Number(a.order) : Infinity;
-                const orderB = (b.order !== undefined && b.order !== null && b.order !== '') ? Number(b.order) : Infinity;
-                
-                // 1. Prioritas Pertama: Nilai Urutan (1, 2, 3...)
-                if (orderA !== orderB) return orderA - orderB;
-
-                // 2. Prioritas Kedua: Status Pinned
-                if (a.pinnedAt && !b.pinnedAt) return -1;
-                if (!a.pinnedAt && b.pinnedAt) return 1;
-                if (a.pinnedAt && b.pinnedAt) return Number(b.pinnedAt) - Number(a.pinnedAt);
-                
-                // 3. Prioritas Ketiga: Waktu Pembaruan/Pembuatan
-                const timeA = Number(a.updatedAt || a.createdAt || 0);
-                const timeB = Number(b.updatedAt || b.createdAt || 0);
-                return timeB - timeA;
-            });
+            sortLinkItems(regs);
 
             // KARTU ACAK
             if (randomCard || isAdmin) {
@@ -852,28 +1408,33 @@
                 el.className = 'link-card';
                 el.style.border = `2px solid ${accent}`;
 
-                // Upaya pemulihan dari LocalStorage bila database kosong tapi ada di local
                 let titleRandom = (randomCard && randomCard.title) ? randomCard.title.toUpperCase() : localStorage.getItem('local_random_title');
                 if(!titleRandom) titleRandom = "LINK ACAK";
 
                 if(randomCard || localStorage.getItem('local_random_url')) {
                     el.innerHTML = `
-                        <button class="copy-zone" style="background: ${accent}; color: white; border-right: 2px solid ${accent};" onclick="copyRandom(event, this)">
-                            <i class="fa-regular fa-copy"></i>
-                        </button>
-                        <div class="content-zone" onclick="openRandom()">
-                            <div class="text-info">
-                                <div class="card-title"><i class="fa-solid fa-bolt" style="color:${accent}; margin-right:3px;"></i> ${titleRandom}</div>
-                                <div class="card-subtitle">Sistem Daftar Acak</div>
+                        <div class="card-main">
+                            <button type="button" class="copy-zone" style="background: ${accent}; color: white;" onclick="copyRandom(event, this)" title="Salin Link Acak">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                            <div class="content-zone" onclick="openRandom()">
+                                <div class="text-info">
+                                    <div class="card-title"><i class="fa-solid fa-bolt" style="color:${accent}; margin-right:3px;"></i> ${escapeHTML(titleRandom)}</div>
+                                    <div class="card-subtitle">Sistem Daftar Acak</div>
+                                </div>
                             </div>
                         </div>
-                        <div class="admin-actions" style="display:${isAdmin ? 'flex' : 'none'};">
-                            <button class="btn-act btn-edit" onclick="openModal('modal-random-form')"><i class="fa-solid fa-pen"></i></button>
+                        <div class="admin-actions single-action" style="display:${isAdmin ? 'grid' : 'none'};">
+                            <button type="button" class="btn-act btn-edit" onclick="openModal('modal-random-form')" title="Edit Link Acak">
+                                <i class="fa-solid fa-pen"></i><span>Edit Acak</span>
+                            </button>
                         </div>`;
                 } else {
                     el.innerHTML = `
-                        <div class="content-zone" style="justify-content:center; color:${accent}; font-weight:700; font-size:0.85em; text-align:center;" onclick="openModal('modal-random-form')">
-                            + SETUP ACAK
+                        <div class="card-main">
+                            <div class="content-zone" style="justify-content:center; color:${accent}; font-weight:700; font-size:0.85em; text-align:center;" onclick="openModal('modal-random-form')">
+                                + SETUP ACAK
+                            </div>
                         </div>`;
                 }
                 container.appendChild(el);
@@ -881,42 +1442,21 @@
 
             // KARTU REGULER
             regs.forEach((d, index) => {
-                const accent = colors[index % colors.length]; 
-                const el = document.createElement('div');
-                el.className = 'link-card';
-                el.style.border = `2px solid ${d.pinnedAt ? 'var(--warning)' : accent}`;
-                
-                const title = d.title ? d.title.toUpperCase() : "UNTITLED";
-                let badges = '';
-                if(d.order) badges += `<span class="badge badge-order">#${d.order}</span>`;
-                if(d.status) badges += `<span class="badge badge-status">${d.status.toUpperCase()}</span>`;
-                if(d.price) badges += `<span class="badge badge-price">${d.price}</span>`;
-                if(!badges) badges = `<span style="font-size:10px; opacity:0;">.</span>`;
-
-                el.innerHTML = `
-                    <button class="copy-zone" style="background: ${d.pinnedAt ? 'var(--warning)' : accent}; color: white; border-right: 2px solid ${d.pinnedAt ? 'var(--warning)' : accent};" onclick="copyCardLink(event, '${d.url}', this)">
-                        <i class="fa-regular fa-copy"></i>
-                    </button>
-                    <div class="content-zone" onclick="window.open('${d.url}', '_blank')">
-                        <div class="text-info">
-                            <div class="card-title">${title}</div>
-                            <div class="card-subtitle">${badges}</div>
-                        </div>
-                    </div>
-                    <div class="admin-actions" style="display:${isAdmin ? 'flex' : 'none'};">
-                        <button class="btn-act btn-pin ${d.pinnedAt ? 'active' : ''}" onclick="togglePin('${d.key}', ${!!d.pinnedAt})"><i class="fa-solid fa-thumbtack"></i></button>
-                        <button class="btn-act btn-edit" onclick="editCard('${d.key}')"><i class="fa-solid fa-pen"></i></button>
-                        <button class="btn-act btn-del" onclick="deleteCard('${d.key}')"><i class="fa-solid fa-trash"></i></button>
-                    </div>`;
-                container.appendChild(el);
+                container.appendChild(buildLinkCardElement(d, index, 'main', isAdmin, latestNewCardKey));
             });
         }
 
         // ==========================================
         // FUNGSI KLIK & CRUD ADMIN (HALAMAN UTAMA)
         // ==========================================
+        function openCardUrl(url) {
+            if (!url) return customAlert("Info", "Link tidak tersedia.", "info");
+            window.open(url, '_blank');
+        }
+
         function copyCardLink(e, text, btn) {
             e.stopPropagation();
+            if (!text) return;
             executeCopy(text, function() {
                 const originalHTML = btn.innerHTML;
                 btn.innerHTML = '<i class="fa-solid fa-check"></i>';
@@ -947,6 +1487,7 @@
         }
 
         function openModal(id) {
+            closeCardSubmenu();
             document.getElementById(id).classList.add('active');
             if(id === 'modal-form') { 
                 document.getElementById('form-key').value=''; 
@@ -967,20 +1508,31 @@
 
         function saveCard() {
             const key = document.getElementById('form-key').value;
-            const orderVal = document.getElementById('form-order').value;
+            const rawOrder = document.getElementById('form-order').value.trim();
+            const orderNum = (rawOrder !== '' && !isNaN(Number(rawOrder))) ? Number(rawOrder) : null;
+
             const data = {
-                title: document.getElementById('form-name').value,
-                url: document.getElementById('form-url').value,
-                order: orderVal ? parseInt(orderVal) : null,
+                title: document.getElementById('form-name').value.trim().toUpperCase(),
+                url: document.getElementById('form-url').value.trim(),
+                orderNum: orderNum,
+                order: null,
                 price: document.getElementById('form-price').value,
-                status: document.getElementById('form-status').value,
+                status: document.getElementById('form-status').value.trim().toUpperCase(),
                 updatedAt: Date.now()
             };
             if(!data.title || !data.url) return customAlert("Gagal", "Judul dan URL wajib diisi!", "danger");
             
             // Simpan ke ROOT_FOLDER
-            if(key) db.ref(CONFIG.ROOT_FOLDER + 'linkshopee/'+key).update(data);
-            else { data.createdAt = Date.now(); db.ref(CONFIG.ROOT_FOLDER + 'linkshopee').push(data); }
+            if(key) {
+                db.ref(CONFIG.ROOT_FOLDER + 'linkshopee/'+key).update(data);
+            } else { 
+                data.isPinned = false;
+                data.colorStatus = null;
+                data.colorLabel = null;
+                data.hideNewBadge = false;
+                data.createdAt = Date.now(); 
+                db.ref(CONFIG.ROOT_FOLDER + 'linkshopee').push(data); 
+            }
             closeModal('modal-form');
         }
 
@@ -1008,37 +1560,37 @@
         }
 
         function editCard(key) {
+            closeCardSubmenu();
             const data = dbShopee[key];
             if(!data) return;
+            const orderVal = getOrderNum(data);
+
             document.getElementById('form-key').value = key;
             document.getElementById('form-name').value = data.title || '';
             document.getElementById('form-url').value = data.url || '';
-            document.getElementById('form-order').value = data.order || '';
+            document.getElementById('form-order').value = orderVal !== null ? orderVal : '';
             document.getElementById('form-price').value = data.price || '';
             document.getElementById('form-status').value = data.status || '';
             document.getElementById('form-title').innerText = 'Edit Link';
             document.getElementById('modal-form').classList.add('active');
         }
 
-        function togglePin(key, isPinned) { 
-            // Update Pin di ROOT_FOLDER
-            db.ref(CONFIG.ROOT_FOLDER + 'linkshopee/'+key).update({ pinnedAt: isPinned ? null : Date.now() }); 
-        }
-
         async function deleteCard(key) { 
+            closeCardSubmenu();
             const confirm = await customAlert("Hapus Kartu", "Yakin ingin menghapus link ini secara permanen?", "confirm");
             // Hapus dari ROOT_FOLDER
             if(confirm) db.ref(CONFIG.ROOT_FOLDER + 'linkshopee/'+key).remove(); 
         }
 
         // ==========================================
-        // FITUR MENU LINK PUBLIK (TANPA LOGIN + CENTANG HIJAU)
+        // FITUR MENU LINK PUBLIK (TANPA LOGIN + TAMPILAN KARTU ADAPTASI)
         // ==========================================
         function getPublicLinksPath() {
             return CONFIG.ROOT_FOLDER + 'public_links';
         }
 
         function openPublicLinksModal() {
+            closeCardSubmenu();
             document.getElementById('modal-public-links').classList.add('active');
         }
 
@@ -1056,6 +1608,7 @@
         }
 
         function renderPublicLinks() {
+            closeCardSubmenu();
             const container = document.getElementById('public-links-grid');
             if (!container) return;
 
@@ -1067,76 +1620,22 @@
                 return;
             }
 
-            items.sort((a, b) => {
-                const orderA = (a.order !== undefined && a.order !== null && a.order !== '') ? Number(a.order) : Infinity;
-                const orderB = (b.order !== undefined && b.order !== null && b.order !== '') ? Number(b.order) : Infinity;
-                if (orderA !== orderB) return orderA - orderB;
-
-                const timeA = Number(a.updatedAt || a.createdAt || 0);
-                const timeB = Number(b.updatedAt || b.createdAt || 0);
-                return timeB - timeA;
-            });
+            const latestNewCardKey = getLatestNewCardKey(items);
+            sortLinkItems(items);
 
             container.style.display = 'grid';
-            container.style.gridTemplateColumns = 'repeat(2, 1fr)';
+            container.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))';
             container.style.gap = '8px';
             container.style.alignContent = 'start';
             container.innerHTML = '';
 
             items.forEach((d, index) => {
-                const accent = colors[index % colors.length];
-                const isChecked = !!d.checked;
-                const el = document.createElement('div');
-                el.className = 'link-card';
-                el.style.border = `2px solid ${isChecked ? 'var(--success)' : accent}`;
-
-                const title = d.title ? escapeHTML(d.title.toUpperCase()) : 'UNTITLED';
-                let badges = '';
-                if (d.order) badges += `<span class="badge badge-order">#${escapeHTML(String(d.order))}</span>`;
-                if (d.status) badges += `<span class="badge badge-status">${escapeHTML(d.status.toUpperCase())}</span>`;
-                if (d.price) badges += `<span class="badge badge-price">${escapeHTML(d.price)}</span>`;
-                if (!badges) badges = `<span style="font-size:10px; opacity:0;">.</span>`;
-
-                el.innerHTML = `
-                    <button type="button" class="pub-copy-zone" style="background: ${isChecked ? 'var(--success)' : accent}; color: white;" onclick="copyPublicLink(event, '${d.key}', this)" title="Salin Link">
-                        <i class="fa-regular fa-copy"></i>
-                    </button>
-                    <div class="pub-content-zone" onclick="openPublicLinkUrl('${d.key}')">
-                        <div class="text-info">
-                            <div class="card-title">${title}</div>
-                            <div class="card-subtitle">${badges}</div>
-                        </div>
-                    </div>
-                    <div class="pub-actions">
-                        <button type="button" class="pub-btn-act" onclick="editPublicLink(event, '${d.key}')" title="Edit"><i class="fa-solid fa-pen"></i></button>
-                        <button type="button" class="pub-btn-act pub-btn-del" onclick="deletePublicLink(event, '${d.key}')" title="Hapus"><i class="fa-solid fa-trash"></i></button>
-                    </div>
-                    <button type="button" class="check-zone ${isChecked ? 'checked' : ''}" onclick="togglePublicCheck(event, '${d.key}')" title="Tandai Selesai">
-                        <i class="fa-solid fa-check"></i>
-                    </button>
-                `;
-                container.appendChild(el);
+                container.appendChild(buildLinkCardElement(d, index, 'public', true, latestNewCardKey));
             });
-        }
-
-        function copyPublicLink(e, key, btn) {
-            e.stopPropagation();
-            const data = dbPublicLinks[key];
-            if (!data || !data.url) return;
-            executeCopy(data.url, function() {
-                const originalHTML = btn.innerHTML;
-                btn.innerHTML = '<i class="fa-solid fa-check"></i>';
-                setTimeout(() => { btn.innerHTML = originalHTML; }, 1000);
-            });
-        }
-
-        function openPublicLinkUrl(key) {
-            const data = dbPublicLinks[key];
-            if (!data || !data.url) return;
-            window.open(data.url, '_blank');
         }
 
         function openPublicLinkModal() {
+            closeCardSubmenu();
             document.getElementById('pub-form-key').value = '';
             document.getElementById('pub-form-name').value = '';
             document.getElementById('pub-form-url').value = '';
@@ -1149,12 +1648,15 @@
 
         function editPublicLink(e, key) {
             e.stopPropagation();
+            closeCardSubmenu();
             const data = dbPublicLinks[key];
             if (!data) return;
+            const orderVal = getOrderNum(data);
+
             document.getElementById('pub-form-key').value = key;
             document.getElementById('pub-form-name').value = data.title || '';
             document.getElementById('pub-form-url').value = data.url || '';
-            document.getElementById('pub-form-order').value = data.order || '';
+            document.getElementById('pub-form-order').value = orderVal !== null ? orderVal : '';
             document.getElementById('pub-form-price').value = data.price || '';
             document.getElementById('pub-form-status').value = data.status || '';
             document.getElementById('pub-form-title').innerText = 'Edit Link';
@@ -1163,13 +1665,16 @@
 
         function savePublicLink() {
             const key = document.getElementById('pub-form-key').value;
-            const orderVal = document.getElementById('pub-form-order').value;
+            const rawOrder = document.getElementById('pub-form-order').value.trim();
+            const orderNum = (rawOrder !== '' && !isNaN(Number(rawOrder))) ? Number(rawOrder) : null;
+
             const data = {
-                title: document.getElementById('pub-form-name').value.trim(),
+                title: document.getElementById('pub-form-name').value.trim().toUpperCase(),
                 url: document.getElementById('pub-form-url').value.trim(),
-                order: orderVal ? parseInt(orderVal) : null,
+                orderNum: orderNum,
+                order: null,
                 price: document.getElementById('pub-form-price').value.trim(),
-                status: document.getElementById('pub-form-status').value.trim(),
+                status: document.getElementById('pub-form-status').value.trim().toUpperCase(),
                 updatedAt: Date.now()
             };
             if (!data.title || !data.url) {
@@ -1181,25 +1686,20 @@
                     .then(() => closeModal('modal-public-link-form'))
                     .catch(() => customAlert("Gagal", "Gagal menyimpan ke database.", "danger"));
             } else {
+                data.isPinned = false;
+                data.colorStatus = null;
+                data.colorLabel = null;
+                data.hideNewBadge = false;
                 data.createdAt = Date.now();
-                data.checked = false;
                 db.ref(getPublicLinksPath()).push(data)
                     .then(() => closeModal('modal-public-link-form'))
                     .catch(() => customAlert("Gagal", "Gagal menyimpan ke database.", "danger"));
             }
         }
 
-        function togglePublicCheck(e, key) {
-            e.stopPropagation();
-            const data = dbPublicLinks[key];
-            if (!data) return;
-            const nextState = !data.checked;
-            db.ref(getPublicLinksPath() + '/' + key).update({ checked: nextState })
-                .catch(() => customAlert("Gagal", "Gagal memperbarui status centang.", "danger"));
-        }
-
         async function deletePublicLink(e, key) {
             e.stopPropagation();
+            closeCardSubmenu();
             const confirm = await customAlert("Hapus Kartu", "Yakin ingin menghapus link ini secara permanen?", "confirm");
             if (confirm) {
                 db.ref(getPublicLinksPath() + '/' + key).remove()
@@ -1208,7 +1708,7 @@
         }
 
         // ==========================================
-        // FITUR CATATAN (POPUP STATIS, SALIN, EDIT, HAPUS, PENOMORAN, ANTI-DUPLIKAT)
+        // FITUR CATATAN (POPUP STATIS & RINGKAS, SALIN, EDIT, HAPUS, PENOMORAN, ANTI-DUPLIKAT)
         // ==========================================
         let selectedNoteKey = null;
         let currentNoteTitle = "";
@@ -1230,11 +1730,8 @@
             return text.replace(/(https?:\/\/[^\s]+)/g, url => `<a href="${url}" target="_blank" class="text-link" onclick="event.stopPropagation()">${url}</a>`);
         }
 
-        function escapeHTML(str) {
-            return !str ? "" : str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m]));
-        }
-
         function openNotesListModal() {
+            closeCardSubmenu();
             document.getElementById('modal-notes-list').classList.add('active');
         }
 
@@ -1292,10 +1789,10 @@
                 const previewStr = escapeHTML(d.content);
 
                 card.innerHTML = `
-                    <div style="flex: 1; padding: 10px; display: flex; flex-direction: column; overflow: hidden;">
-                        <div style="font-weight: 700; color: var(--text-dark); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px;">${titleStr}</div>
+                    <div style="flex: 1; padding: 9px 10px; display: flex; flex-direction: column; overflow: hidden;">
+                        <div style="font-weight: 700; color: var(--text-dark); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 3px;">${titleStr}</div>
                         <div style="color: var(--text-gray); font-size: 11px; line-height: 1.4; flex-grow: 1; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">${previewStr}</div>
-                        <div style="font-size: 9px; color: var(--text-gray); text-align: right; border-top: 1px solid var(--border); padding-top: 5px; margin-top: 5px;">
+                        <div style="font-size: 9px; color: var(--text-gray); text-align: right; border-top: 1px solid var(--border); padding-top: 4px; margin-top: 4px;">
                             <i class="far fa-clock" style="margin-right: 3px;"></i>${formatNoteDate(d.timestamp)}
                         </div>
                     </div>
@@ -1419,6 +1916,10 @@
                 setTimeout(() => { btn.innerHTML = originalHTML; }, 1500);
             });
         }
+
+        document.addEventListener('click', () => closeCardSubmenu());
+        window.addEventListener('scroll', () => closeCardSubmenu(), true);
+        window.addEventListener('resize', () => closeCardSubmenu());
 
         // ==========================================
         // CUSTOM ALERT ELEGANT
